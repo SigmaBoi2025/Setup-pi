@@ -1,0 +1,16 @@
+[Unit]
+Description=Chromium Kiosk to local login
+After=graphical.target iot-box.service
+Requires=graphical.target iot-box.service
+
+[Service]
+User=pi-it
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi-it/.Xauthority
+ExecStartPre=/bin/sleep 3
+ExecStart=/usr/bin/chromium-browser --kiosk --noerrdialogs --disable-infobars --disable-session-crashed-bubble --disable-features=TranslateUI http://localhost:3000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target
